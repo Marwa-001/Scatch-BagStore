@@ -5,7 +5,7 @@ const ownerModel=require('../models/owner-model')
 if(process.env.NODE_ENV == "development"){
     router.post('/create', async (req, res) => {
         let owners = await ownerModel.find()
-        if(owners.length > 1){
+        if(owners.length >= 1){
             return res.status(503).send("you do not have permissions")
         }
 
@@ -21,8 +21,9 @@ if(process.env.NODE_ENV == "development"){
     })
 }
 
-router.get('/', (req, res) => {
-    res.send("hello router")
+router.get('/admin', function (req, res) {
+    let success = req.flash("success")
+    res.render("createproducts", {success})
 })
 
 module.exports = router
